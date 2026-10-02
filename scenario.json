@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "tenant": "T1",
+      "uuid": "U1",
+      "payload": {
+        "amount": 100
+      }
+    },
+    {
+      "tenant": "T2",
+      "uuid": "U1",
+      "payload": {
+        "amount": 250
+      }
+    }
+  ]
+}
