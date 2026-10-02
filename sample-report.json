@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": 1,
+      "tenant": "T1",
+      "uuid": "U1",
+      "state": "ACCEPTED",
+      "fence": 2,
+      "attempts": 2
+    },
+    {
+      "id": 2,
+      "tenant": "T2",
+      "uuid": "U1",
+      "state": "ACCEPTED",
+      "fence": 1,
+      "attempts": 1
+    }
+  ],
+  "provider_documents": 2
+}
