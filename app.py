@@ -6,6 +6,17 @@ Invariant: Sağlayıcının tenant ve UUID bazında kalıcı idempotency sağlam
 Boundary: SQLite yazma kilidi yatay ölçeklemeyi sınırlar; gerçek sağlayıcı, sır yönetimi ve bağımsız mutabakat işçisi eklenmelidir."""
 import hashlib, json, sqlite3, tempfile
 from pathlib import Path
+from contextlib import contextmanager
+
+@contextmanager
+def sqlite_session(path, **kwargs):
+    """Commit or roll back, then always close the OS file handle."""
+    connection = sqlite3.connect(path, **kwargs)
+    try:
+        with connection:
+            yield connection
+    finally:
+        connection.close()
 
 class Conflict(ValueError):
     pass
@@ -20,10 +31,11 @@ class Outbox:
         with self.connect() as db:
             db.executescript("CREATE TABLE IF NOT EXISTS jobs(\n              id INTEGER PRIMARY KEY,tenant TEXT,uuid TEXT,digest TEXT,payload TEXT,\n              state TEXT DEFAULT 'PENDING',owner TEXT,lease_until REAL DEFAULT 0,\n              fence INTEGER DEFAULT 0,attempts INTEGER DEFAULT 0,\n              UNIQUE(tenant,uuid));\n              CREATE TABLE IF NOT EXISTS provider(tenant TEXT,uuid TEXT,digest TEXT,\n              reference TEXT,PRIMARY KEY(tenant,uuid));")
 
+    @contextmanager
     def connect(self):
-        db = sqlite3.connect(self.path, timeout=5)
-        db.row_factory = sqlite3.Row
-        return db
+        with sqlite_session(self.path, timeout=5) as db:
+            db.row_factory = sqlite3.Row
+            yield db
 
     def enqueue(self, tenant, uuid, payload):
         if not tenant or not uuid:
@@ -104,10 +116,8 @@ def run(config):
             box.provider_accept(job)
             box.complete(job, 41)
         return box.snapshot()
-
 import argparse, json
 from pathlib import Path
-
 
 def main():
     parser = argparse.ArgumentParser(description='Run reproducible synthetic project scenario')
