@@ -1,5 +1,7 @@
 # E-Fatura Kalıcı Gönderim ve Toparlanma
 
+[![Verify](https://github.com/olcayto-akbudak/invoice-outbox-recovery/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/olcayto-akbudak/invoice-outbox-recovery/actions/workflows/ci.yml)
+
 **Depo adı:** `invoice-outbox-recovery` · Python 3.12+ · bağımsız çalışır · dış paket gerekmez.
 
 Sağlayıcı kabulü ile yerel durum kaydı arasında süreç çökerse aynı faturanın ikinci kez oluşmasını önlemek.
@@ -65,3 +67,10 @@ GitHub sürümü dosyaları depo kökünde tutar; `app.py` alan motorunu ve CLI 
 ## Bağlantı yaşam döngüsü
 
 SQLite transaction context bağlantıyı kendi başına kapatmaz. `sqlite_session` başarıda commit, hatada rollback yapar ve her durumda dosya tanıtıcısını kapatır. Test başlangıcında kapanan bağlantıya erişimin `ProgrammingError` verdiği kontrol edilir; geçici dosyalar Windows üzerinde kilitli kalmaz.
+
+## İlgili çalışmalar
+
+- [Fatura olay kaydı ve replay](https://github.com/olcayto-akbudak/invoice-event-replay)
+- [Retry fırtınası simülatörü](https://github.com/olcayto-akbudak/retry-storm-simulator)
+- [UBL XML iş kuralı motoru](https://github.com/olcayto-akbudak/ubl-business-rule-engine)
+- Not: [e-Fatura entegrasyonunda timeout sonrası tekrar gönderim](https://olcayto-akbudak.github.io/notlar/efatura-timeout-tekrar-gonderim.html)
